@@ -176,15 +176,7 @@ If you use **Advanced Chromatogram Analyzer** in your research, presentations or
 
 [![DOI](https://zenodo.org/badge/926739220.svg)](https://doi.org/10.5281/zenodo.21973380)
 
-**APA format:**
-
-Karmaker, A., Nandi, S., & McDonald, K. (2026). Advanced Chromatogram Analyzer v6.0 (Version ACA_v6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21973380
-
-**IEEE format:**
-
-A. Karmaker, S. Nandi and K. McDonald, Advanced Chromatogram Analyzer v6.0. (2026). Zenodo. doi: 10.5281/zenodo.21973380.
-
-*Version 5.0 (ACA_v5): https://doi.org/10.5281/zenodo.21973381*
+Karmaker, A. (2026). Advanced_chromatogram_analyzer: ACA_v6 (Version ACA_v6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25399187
 
 ## ⚠️ Disclaimer
 
