@@ -1754,6 +1754,9 @@
             Partnerships for Innovation (PFI) program under Grant No. 2016563.
         </p>
         <p>
+            <strong>Privacy:</strong> Your data never leaves your computer – it is processed only in your browser. A visitor counter (optional) counts new visitors only. <a href="#" data-privacy-link>Privacy &amp; cookies · Your privacy choices</a>
+        </p>
+        <p>
             <strong>License:</strong> Free for academic and non-profit use (Academic and Commercial Use License). <strong>Commercial usage needs written permission from the developer: Anindya Karmaker</strong> (<a href="mailto:anindyakarmaker1996@gmail.com">anindyakarmaker1996@gmail.com</a>). See the LICENSE file in the repository.
         </p>
         <p>
@@ -1767,7 +1770,6 @@
         </p>
 
         <div class="site-stats" style="margin: 15px 0; font-size: 13px; color: #555;">
-            <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
             <span id="busuanzi_container_site_pv" style="display:none">
                 Site Views: <span id="busuanzi_value_site_pv" style="font-weight: bold; color: #00796b;"></span>
@@ -6232,6 +6234,118 @@
         }
         console.log('Advanced Chromatogram Analyzer v' + APP_VERSION + ' initialized');
     </script>
+    <!-- ===== Privacy notice, consent and visitor-counter control ===== -->
+    <style>
+        .pv-gate { position: fixed; inset: 0; z-index: 100000; background: rgba(15, 23, 30, .62); display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+        .pv-gate.show { display: flex; }
+        .pv-card { background: #fff; color: #263238; border-radius: 14px; max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 22px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.35); font-size: 14px; line-height: 1.55; }
+        .pv-card h2 { font-size: 19px; margin: 0 0 10px; color: #004d40; }
+        .pv-card h3 { font-size: 14.5px; margin: 16px 0 4px; color: #00695c; }
+        .pv-card p, .pv-card li { margin: 0 0 8px; }
+        .pv-card ul { padding-left: 20px; margin: 0 0 8px; }
+        .pv-key { background: #e0f2f1; border-left: 4px solid #00796b; padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+        .pv-net { background: #fff8e1; border-left: 4px solid #f9a825; padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+        .pv-gpc { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 8px 12px; border-radius: 6px; margin: 10px 0; }
+        .pv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+        .pv-actions button { width: auto; border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 700; font-size: 14px; cursor: pointer; background: #00796b; color: #fff; }
+        .pv-actions button.pv-ghost { background: #fff; color: #00796b; border: 1px solid #00796b; font-weight: 600; }
+        .pv-actions button.pv-danger { background: #fff; color: #c62828; border: 1px solid #c62828; font-weight: 600; }
+        .pv-actions a, .pv-link { color: #00796b; font-weight: 600; cursor: pointer; text-decoration: underline; }
+        .pv-small { font-size: 12px; color: #607d8b; }
+        .pv-switch { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+        .pv-switch input { margin-top: 4px; width: auto; }
+        html[data-theme="dark"] .pv-card { background: #1b252e; color: #dbe4ea; }
+        html[data-theme="dark"] .pv-card h2 { color: #80cbc4; }
+        html[data-theme="dark"] .pv-card h3 { color: #4db6ac; }
+        html[data-theme="dark"] .pv-key { background: #12332f; }
+        html[data-theme="dark"] .pv-net { background: #3a3010; }
+        html[data-theme="dark"] .pv-gpc { background: #173a1c; }
+        html[data-theme="dark"] .pv-actions button.pv-ghost, html[data-theme="dark"] .pv-actions button.pv-danger { background: transparent; }
+        html[data-theme="dark"] .pv-small { color: #90a4ae; }
+    </style>
+    <div class="pv-gate" id="pvGate" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+        <div class="pv-card">
+            <h2 id="pvTitle">🔒 Privacy notice – please read before you start</h2>
+            <div class="pv-key"><b>Your data never leaves your computer.</b> Everything you type, paste, import or open in Advanced Chromatogram Analyzer (tables, files, pictures, results, graphs) is processed only inside this browser on this device. None of it is uploaded, sent, sold or shared – not to us and not to anyone else.</div>
+            <div class="pv-net"><b>Internet connection:</b> An internet connection is needed when the page opens, to download the free program libraries it uses (Plotly and PapaParse from cdnjs.cloudflare.com). It is also needed the first time in a session that you import an Excel file (SheetJS, cdnjs.cloudflare.com). Once these have loaded, all calculations run on your computer and keep working without a connection.</div>
+            <p><b>Cookies and visitor counter.</b> This website uses a third-party visitor counter (Busuanzi, busuanzi.ibruce.info). It may set a cookie in your browser and, like any website request, receives your IP address, browser type and the address of this page. <b>It is used only to count new and returning visitors.</b> It never receives your data or analysis, and it is not used for advertising, profiling or tracking you across other sites.</p>
+            <p><b>Local storage.</b> The app saves your work-in-progress and settings (for example light/dark mode) in your browser's local storage on this device, so they are still there next time. This is not sent anywhere. You can delete it at any time under <i>Privacy details</i>.</p>
+            <p class="pv-gpc" id="pvGpcNote" hidden>Your browser is sending a <b>Global Privacy Control</b> (or Do Not Track) opt-out signal. We honor it: the visitor counter will not be loaded and no counter cookie will be set.</p>
+            <div class="pv-actions">
+                <button id="pvAccept">Accept and continue</button>
+                <a id="pvMoreLink" class="pv-link">Privacy details and your choices</a>
+            </div>
+            <p class="pv-small" style="margin-top:10px">By continuing you confirm you have read this notice. You can change your choices or turn the visitor counter off at any time from the <i>Privacy</i> link at the bottom of the page; the app keeps working fully either way.</p>
+        </div>
+    </div>
+    <div class="pv-gate" id="pvDetails" role="dialog" aria-modal="true" aria-labelledby="pvDTitle">
+        <div class="pv-card">
+            <h2 id="pvDTitle">Privacy policy and your choices</h2>
+            <p class="pv-small">Advanced Chromatogram Analyzer · Last updated: December 20, 2026</p>
+            <h3>1. Your data stays on your computer</h3>
+            <p>All data you enter or open (spreadsheets, CSV/Excel files, pictures, project files) is processed locally in your browser. It is never transmitted to us or to any third party, and we have no server that could receive it. Exported files are saved directly to your computer.</p>
+            <h3>2. When an internet connection is used</h3>
+            <p>An internet connection is needed when the page opens, to download the free program libraries it uses (Plotly and PapaParse from cdnjs.cloudflare.com). It is also needed the first time in a session that you import an Excel file (SheetJS, cdnjs.cloudflare.com). Once these have loaded, all calculations run on your computer and keep working without a connection.</p>
+            <p>These requests download program code only. Like any web request, the provider (and GitHub Pages, which hosts this site) can see your IP address and browser type; no data you enter is included.</p>
+            <h3>3. Cookies, local storage and the visitor counter</h3>
+            <ul>
+                <li><b>Visitor counter (third party, optional):</b> Busuanzi (busuanzi.ibruce.info) counts page views and new/returning visitors. It may set a cookie and receives your IP address, browser type and this page's address. We use it <b>only to count visitors</b>. It receives none of your data.</li>
+                <li><b>Local storage (on your device only):</b> your work-in-progress, settings and this privacy choice. Never sent anywhere.</li>
+                <li>We do not use advertising cookies, analytics profiles, fingerprinting or cross-site tracking.</li>
+            </ul>
+            <div class="pv-switch"><input type="checkbox" id="pvCounterOn"><label for="pvCounterOn"><b>Allow the visitor counter</b> (counts new visitors only). Untick to opt out; the app works exactly the same.</label></div>
+            <p class="pv-gpc" id="pvGpcNote2" hidden>A Global Privacy Control / Do Not Track signal from your browser is active, so the visitor counter stays off.</p>
+            <h3>4. Your privacy rights (California and other US states)</h3>
+            <p>We do <b>not sell or share</b> personal information (as defined by the California Consumer Privacy Act as amended by the CPRA, and similar laws in other states such as Colorado, Connecticut, Virginia, Utah, Texas, Oregon and others), and we do not use it for targeted advertising or profiling. We honor the Global Privacy Control signal as a valid opt-out. You have the right to know, access, correct and delete personal information and to opt out, and you will not be treated differently for exercising these rights. Because your data is kept only on your device, you can delete it yourself below. For the counter cookie, clear cookies for busuanzi.ibruce.info in your browser settings. Questions or requests: <a href="mailto:anindyakarmaker1996@gmail.com">anindyakarmaker1996@gmail.com</a>.</p>
+            <h3>5. Children</h3>
+            <p>This tool is intended for researchers and students and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+            <h3>6. Changes</h3>
+            <p>If this notice changes, you will be asked to read it again before using the app.</p>
+            <div class="pv-actions">
+                <button id="pvDetailsSave">Save choices and close</button>
+                <button class="pv-danger" id="pvClear">Delete all data this app stored on this device</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const KEY = 'aca-consent', VERSION = 2, PREFIX = 'aca-';
+            const gate = document.getElementById('pvGate'), det = document.getElementById('pvDetails');
+            const gpc = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+            const read = () => { try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); return c && c.v === VERSION ? c : null; } catch (e) { return null; } };
+            const write = c => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ v: VERSION, at: new Date().toISOString() }, c))); } catch (e) { } };
+            let counterLoaded = false;
+            function loadCounter() {
+                const c = read(); if (counterLoaded || gpc || !c || !c.ok || c.counter === false) return;
+                counterLoaded = true; const s = document.createElement('script'); s.async = true; s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js'; document.body.appendChild(s);
+            }
+            function syncDetails() { const c = read(); const box = document.getElementById('pvCounterOn'); box.checked = !gpc && !(c && c.counter === false); box.disabled = gpc; document.getElementById('pvGpcNote2').hidden = !gpc; }
+            function openDetails() { syncDetails(); det.classList.add('show'); }
+            window.openPrivacySettings = openDetails;
+            document.getElementById('pvGpcNote').hidden = !gpc;
+            document.getElementById('pvAccept').addEventListener('click', () => {
+                write({ ok: true, counter: !gpc }); gate.classList.remove('show'); loadCounter();
+                document.dispatchEvent(new CustomEvent('privacy-accepted'));
+            });
+            document.getElementById('pvMoreLink').addEventListener('click', openDetails);
+            document.getElementById('pvDetailsSave').addEventListener('click', () => {
+                const prev = read(); const on = document.getElementById('pvCounterOn').checked && !gpc;
+                if (prev) write({ ok: true, counter: on }); det.classList.remove('show');
+                if (on) loadCounter(); else if (counterLoaded) location.reload();
+            });
+            document.getElementById('pvClear').addEventListener('click', () => {
+                if (!window.confirm('Delete all tables, settings and choices this app saved in this browser? Save your project to a file first if you want to keep it.')) return;
+                try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) { }
+                location.reload();
+            });
+            document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-privacy-link]'); if (a) { e.preventDefault(); openDetails(); } });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && det.classList.contains('show')) { det.classList.remove('show'); } }, true);
+            ['keydown', 'paste', 'drop'].forEach(ev => document.addEventListener(ev, e => { const open = gate.classList.contains('show') ? gate : det.classList.contains('show') ? det : null; if (open && !open.contains(e.target)) { if (ev !== 'keydown' || e.key !== 'Escape') { e.stopPropagation(); if (ev !== 'keydown' || e.key !== 'Tab') e.preventDefault(); } } }, true));
+            window.privacyAccepted = () => !!(read() && read().ok);
+            if (window.privacyAccepted()) loadCounter(); else gate.classList.add('show');
+        })();
+    </script>
+
 </body>
 
 </html>

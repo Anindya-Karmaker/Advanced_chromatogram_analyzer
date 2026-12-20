@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use Advanced Chromatogram Analyzer in your research, please cite it using the Zenodo DOI below."
+type: software
+title: "Advanced Chromatogram Analyzer"
+abstract: >-
+  A browser-based tool for visualizing, analyzing and exporting chromatography
+  data from ÄKTA (UNICORN) exports or any CSV/Excel table. Runs entirely
+  client-side; data never leave the user's computer.
+authors:
+  - family-names: Karmaker
+    given-names: Anindya
+    affiliation: "University of California, Davis"
+  - family-names: Nandi
+    given-names: Somen
+    affiliation: "University of California, Davis"
+  - family-names: McDonald
+    given-names: Karen
+    affiliation: "University of California, Davis"
+version: "ACA_v6"
+doi: "10.5281/zenodo.21973380"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21973380"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25399187"
+    description: "Version DOI for Advanced Chromatogram Analyzer v6.0"
+repository-code: "https://github.com/Anindya-Karmaker/Advanced_chromatogram_analyzer"
+url: "https://anindya-karmaker.github.io/Advanced_chromatogram_analyzer/"
+license-url: "https://github.com/Anindya-Karmaker/Advanced_chromatogram_analyzer/blob/main/LICENSE"
+preferred-citation:
+  type: software
+  title: "Advanced Chromatogram Analyzer v6.0"
+  authors:
+    - family-names: Karmaker
+      given-names: Anindya
+    - family-names: Nandi
+      given-names: Somen
+    - family-names: McDonald
+      given-names: Karen
+  year: 2026
+  version: "ACA_v6"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25399187"
+  url: "https://doi.org/10.5281/zenodo.25399187"
+keywords:
+  - chromatography
+  - ÄKTA
+  - UNICORN
+  - data visualization
+  - peak analysis
+  - browser-based

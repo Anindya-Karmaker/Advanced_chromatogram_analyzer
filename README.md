@@ -6,6 +6,12 @@ A powerful, browser-based tool for visualizing, analyzing and exporting chromato
 
 **▶ Live tool: [anindya-karmaker.github.io/Advanced_chromatogram_analyzer](https://anindya-karmaker.github.io/Advanced_chromatogram_analyzer/)**
 
+> **🔒 Privacy at a glance**
+> - **Your data never leaves your computer.** Chromatograms, files and results are processed only in your browser. Nothing is uploaded, sold or shared.
+> - **Internet connection:** needed when the page opens (to download the program libraries) and the first time in a session you import an Excel file. After that, calculations work offline.
+> - **Cookies:** one optional visitor counter, used **only to count new and returning visitors**. It loads only after you accept the privacy notice, can be switched off at any time, and is never loaded when your browser sends a Global Privacy Control signal. Details: [Privacy](#-privacy).
+> - **Commercial use** needs written permission from the developer, Anindya Karmaker ([anindyakarmaker1996@gmail.com](mailto:anindyakarmaker1996@gmail.com)).
+
 ![Advanced Chromatogram Analyzer v6 showing the sample session](docs/images/hero.png)
 
 *The screenshots in this README all come from [`SAMPLE SESSION.json`](SAMPLE%20SESSION.json), which is included in this repository. Open the tool, click **📂 Load** and pick the file to follow along.*
@@ -166,6 +172,14 @@ The **💾 Export** tab saves PNG (up to 4×), SVG or JPEG, copies the chart to 
 -   [SheetJS (js-xlsx)](https://sheetjs.com/) for reading Excel files (loaded on demand).
 -   Plain HTML, CSS and JavaScript in a single file, with no frameworks and no server.
 
+## 🔒 Privacy
+
+- **Your data never leaves your computer.** Chromatograms, files and results are processed only in your browser and are never uploaded or shared.
+- **Internet connection:** needed when the page opens, to download the program libraries (Plotly and PapaParse from cdnjs.cloudflare.com), and the first time in a session you import an Excel file (SheetJS). After that, calculations keep working offline.
+- **Cookies:** a third-party visitor counter (Busuanzi) may set a cookie and receives your IP address, browser type and the page address. It is used only to count new and returning visitors. It loads only after you accept the privacy notice, can be turned off at any time under *Privacy & cookies*, and is never loaded when your browser sends a Global Privacy Control or Do Not Track signal.
+- **Local storage:** settings are saved in your browser on this device only and can be deleted under *Privacy & cookies*.
+- We do not sell or share personal information, and we do not use advertising or profiling cookies.
+
 ## 📄 License
 
 Developed by Anindya Karmaker. Free for academic, educational and non-profit use under the Academic and Commercial Use License; redistribution and distribution of modified versions are not permitted. See [LICENSE](LICENSE).
@@ -181,6 +195,8 @@ If you use **Advanced Chromatogram Analyzer** in your research, presentations or
 [![DOI](https://zenodo.org/badge/926739220.svg)](https://doi.org/10.5281/zenodo.21973380)
 
 Karmaker, A., Nandi, S., & McDonald, K. (2026). Advanced Chromatogram Analyzer v6.0 (Version ACA_v6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25399187
+
+GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) also gives APA and BibTeX with the Zenodo DOI.
 
 ## ⚠️ Disclaimer
 
