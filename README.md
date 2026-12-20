@@ -168,7 +168,11 @@ The **💾 Export** tab saves PNG (up to 4×), SVG or JPEG, copies the chart to 
 
 ## 📄 License
 
-Developed by Anindya Karmaker. All rights reserved. Unauthorized copying or distribution of this application is strictly prohibited. See [LICENSE](LICENSE). For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdonald-nandi.ech.ucdavis.edu/).
+Developed by Anindya Karmaker. Free for academic, educational and non-profit use under the Academic and Commercial Use License; redistribution and distribution of modified versions are not permitted. See [LICENSE](LICENSE).
+
+**Commercial usage needs written permission from the developer: Anindya Karmaker ([anindyakarmaker1996@gmail.com](mailto:anindyakarmaker1996@gmail.com)).**
+
+For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdonald-nandi.ech.ucdavis.edu/).
 
 ## Citation
 
