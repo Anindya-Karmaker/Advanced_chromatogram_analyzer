@@ -718,6 +718,17 @@
             .container { box-shadow: none; }
             html[data-theme="dark"] body, html[data-theme="dark"] .container { background: #fff !important; color: #000 !important; }
         }
+        /* guided tour */
+        .tour-spot { position: fixed; z-index: 4000; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(15, 23, 32, .55), 0 0 0 3px #ffb74d; pointer-events: none; display: none; transition: all .25s ease; }
+        .tour-spot.center { box-shadow: 0 0 0 9999px rgba(15, 23, 32, .55); }
+        .tour-pop { position: fixed; z-index: 4001; width: min(360px, calc(100vw - 24px)); background: #fff; color: #263238; border-radius: 12px; padding: 14px 16px 12px; box-shadow: 0 16px 40px rgba(0,0,0,.3); display: none; font-size: 13.5px; line-height: 1.5; }
+        .tour-pop.show { display: block; animation: pop .16s ease-out; }
+        .tour-pop h3 { font-size: 16px; margin: 2px 0 6px; color: #24323f; }
+        .tour-step { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+        .tour-btns { display: flex; gap: 6px; align-items: center; margin-top: 12px; }
+        .tour-btns button { width: auto; margin: 0; }
+        html[data-theme="dark"] .tour-pop { background: #1c2833; color: #dfe7ee; }
+        html[data-theme="dark"] .tour-pop h3 { color: #eef3f7; }
     </style>
 </head>
 
@@ -734,6 +745,7 @@
                 <button class="header-btn theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode"
                     data-tip="Switch between light and dark mode. The chart is shown dark on screen too, but every export (PNG, SVG, JPEG, clipboard) is always white and print-ready – identical to light mode.">
                     <span class="ti-dark">🌙 Dark</span><span class="ti-light">☀️ Light</span></button>
+                <button class="header-btn" id="tourBtn" onclick="startTour()" data-tip="A short guided tour of the main features (about one minute). Use the arrow keys or Next / Back.">🎓 Tour</button>
                 <button class="header-btn" onclick="openHelp()" data-tip="Quick start, keyboard shortcuts and the formulas behind every calculation. Shortcut: <b>?</b>">❓ Help</button>
                 <img src="logo.png" alt="Lab Logo" class="header-logo">
             </div>
@@ -1681,6 +1693,7 @@
                 <h2>❓ Help &amp; Methods</h2>
                 <button class="close" onclick="closeModal('helpModal')" aria-label="Close">&times;</button>
             </div>
+            <div style="margin-bottom:14px"><button style="width:auto" onclick="closeModal('helpModal'); startTour();">🎓 Take the guided tour</button></div>
             <div class="help-grid">
                 <div>
                     <h3>Quick start</h3>
@@ -1739,7 +1752,7 @@
         </p>
         <p>
             <strong>Source Code:</strong>
-            <a href="https://github.com/Anindya-Karmaker/Chromatogram-Plotter-Analyzer" target="_blank"
+            <a href="https://github.com/Anindya-Karmaker/Advanced_chromatogram_analyzer" target="_blank"
                 rel="noopener noreferrer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"
                     style="vertical-align: text-bottom; margin-right: 4px;">
@@ -1760,8 +1773,9 @@
             <strong>License:</strong> Free for academic and non-profit use (Academic and Commercial Use License). <strong>Commercial usage needs written permission from the developer: Anindya Karmaker</strong> (<a href="mailto:anindyakarmaker1996@gmail.com">anindyakarmaker1996@gmail.com</a>). See the LICENSE file in the repository.
         </p>
         <p>
-            <strong>Citation:</strong> If you use Advanced Chromatogram Analyzer software in your research,
-            presentations, or publications, please cite it. See the Source Code link for details.
+            <strong>Citation:</strong> If you use Advanced Chromatogram Analyzer in your research, presentations, or publications, please cite it.
+            DOI: <a href="https://doi.org/10.5281/zenodo.21973380" target="_blank" rel="noopener">10.5281/zenodo.21973380</a> (all versions; v6.0: <a href="https://doi.org/10.5281/zenodo.25399187" target="_blank" rel="noopener">10.5281/zenodo.25399187</a>).<br>
+            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Chromatogram Analyzer</i> v6.0 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25399187
         </p>
         <p>
             <strong>Disclaimer:</strong> This tool is for research and planning purposes only. The user is solely
@@ -6346,6 +6360,84 @@
         })();
     </script>
 
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-pop" id="tourPop" role="dialog" aria-live="polite" aria-labelledby="tourTitle">
+        <div class="tour-step" id="tourStep"></div>
+        <h3 id="tourTitle"></h3>
+        <div id="tourText"></div>
+        <div class="tour-btns"><button class="button-ghost btn-sm" id="tourSkip">Skip tour</button><span style="flex:1"></span><button class="button-ghost btn-sm" id="tourBack">← Back</button><button class="btn-sm" id="tourNext">Next →</button></div>
+    </div>
+    <script>
+    /* ---------- guided tour ---------- */
+    const TOUR_STEPS = [
+        { title: 'Welcome! 👋', text: 'This one-minute tour shows how to go from an ÄKTA export to integrated peaks and a finished figure. Use <b>Next</b> or the → key; <b>Esc</b> ends the tour. Restart it any time with <b>🎓 Tour</b> at the top.' },
+        { sel: '#openFileBtn', tab: 'import', title: 'Open your data', text: 'Open an ÄKTA/UNICORN export (TXT/CSV), a CSV or Excel file from any instrument, or a saved session. You can also <b>drop a file anywhere</b> on the page.' },
+        { sel: '#saveSessionBtn', tab: 'import', title: 'Sessions', text: '<b>💾 Save</b> writes everything (curves, settings, peaks, fractions, labels) to a .json session you can reopen later or send to a colleague (Ctrl/⌘+S).' },
+        { sel: '#plotCheckboxes', tab: 'plot', title: 'Choose what to plot', text: 'Tick UV, conductivity, gradient, pressure or any other curve, pick colours and set the X range and tick spacing. Each curve gets its own Y axis.' },
+        { sel: '#chartWrap', title: 'Your chromatogram', text: 'Drag a box to zoom (Y axes fit the window), drag along one Y axis to rescale only that axis, double-click to fit everything, and click legend entries to hide curves.' },
+        { sel: '#pickGroup', title: 'Pick a range on the chart 📏', text: 'Click <b>Pick range</b> (or press <b>P</b>), then click two points on the chart to set the integration window, a fraction range or a region.' },
+        { sel: '#editModeBtn', title: 'Edit labels ✏️', text: 'Turn this on (or press <b>E</b>) to click and edit any label or legend entry (bold, italic, sub- and superscript) and to drag labels where you want them.' },
+        { sel: '#loadCompareBtn', tab: 'compare', title: 'Compare two runs', text: 'Load <b>Run B</b> and show it overlaid, stacked or side by side, with a volume shift to line up the runs.' },
+        { sel: '#smoothMethod', tab: 'analysis', title: 'Smooth noisy data', text: 'Savitzky–Golay or moving-average smoothing for the display and, if you choose, the calculations.' },
+        { sel: '#detectBtn', tab: 'analysis', title: 'Find peaks 📍', text: 'Detects every peak above a cutoff. Click 🎯 on a peak to use it as the integration window: area, apex, FWHM, plates, HETP, asymmetry and tailing are calculated at once.' },
+        { sel: '#calcBtn', tab: 'analysis', title: 'Protein concentration 🧪', text: 'Convert the integrated area to an amount and an average concentration with the extinction coefficient (molar or E<sub>0.1%</sub>) and the path length.' },
+        { sel: '#fractionBtn', tab: 'annotate', title: 'Fractions and regions', text: 'Show the fractions from the run, hide “Waste”, rename them, and shade regions of the chromatogram with your own labels and colours.' },
+        { sel: '#saveBtn', tab: 'export', title: 'Export', text: 'Save the figure as PNG, SVG or JPEG (always on a white background, ready for print), copy it to the clipboard, or export the data as CSV.' },
+        { sel: '#themeBtn', title: 'Light or dark', text: 'Switch the interface to dark mode. Exports stay white and print-ready.' },
+        { sel: () => document.querySelector('.header-btn[onclick="openHelp()"]'), title: 'Help is always here ❓', text: 'Press <b>?</b> or click Help for shortcuts and the formulas behind every calculation. Hover any control for an explanation. Happy analysing! 🎉' }
+    ];
+    const tour = { on: false, i: 0 };
+    function startTour() {
+        document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id));
+        tour.on = true; tour.i = 0; showTourStep();
+    }
+    function endTour() {
+        tour.on = false; $('tourSpot').style.display = 'none'; $('tourPop').classList.remove('show');
+        try { localStorage.setItem('aca-tour-done', '1'); } catch (e) { }
+    }
+    function showTourStep() {
+        const st = TOUR_STEPS[tour.i]; if (!st) { endTour(); return; }
+        if (st.tab) switchTab(st.tab);
+        setTimeout(() => {
+            const el = typeof st.sel === 'function' ? st.sel() : (st.sel ? document.querySelector(st.sel) : null);
+            const spot = $('tourSpot'), pop = $('tourPop');
+            $('tourStep').textContent = `Step ${tour.i + 1} of ${TOUR_STEPS.length}`; $('tourTitle').innerHTML = st.title; $('tourText').innerHTML = st.text;
+            $('tourBack').style.visibility = tour.i ? 'visible' : 'hidden'; $('tourNext').textContent = tour.i === TOUR_STEPS.length - 1 ? 'Finish ✓' : 'Next →';
+            pop.classList.add('show'); spot.style.display = 'block';
+            if (el && el.offsetParent !== null) {
+                el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+                const r = el.getBoundingClientRect(); const pad = 6;
+                const top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad), w = Math.min(innerWidth - left - 4, r.width + 2 * pad), h = Math.min(innerHeight - top - 4, r.height + 2 * pad);
+                Object.assign(spot.style, { top: top + 'px', left: left + 'px', width: w + 'px', height: h + 'px' }); spot.classList.remove('center');
+                const pw = pop.offsetWidth, ph = pop.offsetHeight; let px, py;
+                if (r.right + pw + 20 < innerWidth) { px = r.right + 14; py = r.top; }
+                else if (r.left - pw - 20 > 0) { px = r.left - pw - 14; py = r.top; }
+                else if (r.bottom + ph + 16 < innerHeight) { px = r.left; py = r.bottom + 12; }
+                else { px = r.left; py = r.top - ph - 12; }
+                pop.style.left = Math.max(8, Math.min(px, innerWidth - pw - 8)) + 'px'; pop.style.top = Math.max(8, Math.min(py, innerHeight - ph - 8)) + 'px';
+            } else {
+                Object.assign(spot.style, { top: '50%', left: '50%', width: '0px', height: '0px' }); spot.classList.add('center');
+                pop.style.left = (innerWidth - pop.offsetWidth) / 2 + 'px'; pop.style.top = (innerHeight - pop.offsetHeight) / 2.4 + 'px';
+            }
+            $('tourNext').focus({ preventScroll: true });
+        }, st.tab ? 120 : 10);
+    }
+    (function initTour() {
+        $('tourNext').addEventListener('click', () => { tour.i++; showTourStep(); });
+        $('tourBack').addEventListener('click', () => { tour.i = Math.max(0, tour.i - 1); showTourStep(); });
+        $('tourSkip').addEventListener('click', endTour);
+        document.addEventListener('keydown', e => {
+            if (!tour.on) return;
+            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endTour(); }
+            else if (e.key === 'ArrowRight' || (e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'tourBack' && document.activeElement.id !== 'tourSkip')) { e.preventDefault(); e.stopPropagation(); tour.i++; showTourStep(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); tour.i = Math.max(0, tour.i - 1); showTourStep(); }
+        }, true);
+        window.addEventListener('resize', () => { if (tour.on) showTourStep(); });
+        let seen = null; try { seen = localStorage.getItem('aca-tour-done'); } catch (e) { }
+        const autoTour = () => setTimeout(() => { if (!tour.on && !document.querySelector('.modal.open') && !(typeof hasData === 'function' && hasData())) startTour(); }, 700);
+        if (!seen) { if (!window.privacyAccepted || window.privacyAccepted()) autoTour(); else document.addEventListener('privacy-accepted', autoTour, { once: true }); }
+    })();
+    </script>
 </body>
 
 </html>

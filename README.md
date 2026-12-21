@@ -63,6 +63,8 @@ This tool was created for researchers who need a fast, private and flexible way 
 
 ## ⚙️ How to Use
 
+> **🎓 New here?** Click **🎓 Tour** at the top of the page for a one-minute guided tour of the main features (it also starts by itself on your first visit). The citation and DOI are at the bottom of the page.
+
 No installation is needed:
 
 1.  **Use the live tool:** [https://anindya-karmaker.github.io/Advanced_chromatogram_analyzer/](https://anindya-karmaker.github.io/Advanced_chromatogram_analyzer/)
